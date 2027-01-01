@@ -1,0 +1,424 @@
+:root {
+  --ivory-paper: #fbf4ea;
+  --warm-cream: #f4e6cf;
+  --blush-pink: #e89ab0;
+  --soft-blush: #f5c6d5;
+  --dusty-rose: #b5667e;
+  --champagne-gold: #d9b36c;
+  --bright-gold: #f6dc9b;
+  --pale-lavender: #d6c2ee;
+  --twilight-plum: #1d112e;
+  --velvet-dusk: #2c1942;
+  --wax-ruby: #a6334b;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  background: var(--twilight-plum);
+  color: #3e2534;
+  font-family: var(--font-body);
+  font-weight: 600;
+}
+
+/* Custom Fairytale Scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(34, 18, 52, 0.35);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, #e7c278, #c99652);
+  border-radius: 999px;
+  border: 1px solid rgba(255, 248, 236, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #f8dfa0, #dfb165);
+}
+
+/* Opening Atelier Velvet Backdrop */
+.atelier-backdrop {
+  background:
+    radial-gradient(ellipse at 50% 44%, rgba(114, 62, 92, 0.42) 0%, rgba(44, 22, 62, 0.85) 54%, #160b24 100%);
+}
+
+/* Realistic Thick Crumpled Ivory Cardstock */
+.crumpled-cardstock {
+  position: relative;
+  background:
+    linear-gradient(128deg, rgba(255, 253, 248, 0.96) 0%, rgba(250, 241, 229, 0.96) 48%, rgba(242, 228, 211, 0.97) 100%);
+  box-shadow:
+    0 32px 72px rgba(10, 4, 20, 0.65),
+    0 12px 26px rgba(18, 7, 30, 0.48),
+    0 2px 0 #e8d8c2,
+    0 5px 0 #dcc8ae,
+    0 8px 0 #cdb69a,
+    inset 0 1px 0 rgba(255, 255, 255, 0.92),
+    inset 0 -10px 24px rgba(178, 146, 118, 0.16);
+  /* Slightly irregular hand-cut deckled paper edge radius */
+  border-radius: 14px 18px 15px 20px / 18px 14px 20px 15px;
+  transform-style: preserve-3d;
+}
+
+/* Realistic Paper Creases, Cross-Fold & Soft Crumple Ridges */
+.paper-creases-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    /* Diagonal soft crumple ridge top-left */
+    linear-gradient(132deg, rgba(162, 134, 112, 0.14) 0%, rgba(255, 255, 255, 0.28) 12%, transparent 28%),
+    /* Subtle dog-ear crease bottom-right */
+    linear-gradient(315deg, rgba(148, 118, 96, 0.18) 0%, rgba(255, 252, 246, 0.34) 11%, transparent 26%),
+    /* Soft center fold crease vertical shadow + highlight */
+    linear-gradient(90deg, transparent 48.8%, rgba(145, 115, 96, 0.13) 49.8%, rgba(255, 254, 250, 0.36) 50.4%, transparent 51.8%),
+    /* Gentle horizontal fold memory */
+    linear-gradient(180deg, transparent 42%, rgba(154, 124, 102, 0.08) 43.2%, rgba(255, 253, 248, 0.24) 44%, transparent 45.6%),
+    /* Corner gentle crinkle shadow */
+    radial-gradient(circle at 14% 86%, rgba(165, 132, 110, 0.14), transparent 32%),
+    radial-gradient(circle at 86% 16%, rgba(165, 132, 110, 0.11), transparent 30%);
+  mix-blend-mode: multiply;
+  opacity: 0.92;
+}
+
+.paper-grain-layer {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background-size: 256px 256px;
+  opacity: 0.42;
+  mix-blend-mode: multiply;
+}
+
+/* Gold foil text on ivory. Every stop keeps at least 4:1 contrast with the paper. */
+.gold-foil-text {
+  background: linear-gradient(115deg, #5f3a08 0%, #7a4d10 26%, #8f5f16 50%, #7a4d10 74%, #5f3a08 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: foilShimmer 6.5s ease-in-out infinite;
+}
+
+.gold-foil-text-light {
+  background: linear-gradient(115deg, #d7a84e 0%, #f5d88f 28%, #fff4cf 50%, #e5bc6a 74%, #c49139 100%);
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: foilShimmer 6s ease-in-out infinite;
+}
+
+@keyframes foilShimmer {
+  0%, 100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Card Unfolding Transition when YES is clicked */
+@keyframes cardAwakenUnfold {
+  0% {
+    transform: perspective(1400px) rotateX(0deg) rotateY(0deg) scale(1);
+    opacity: 1;
+    filter: brightness(1);
+  }
+  38% {
+    transform: perspective(1400px) rotateX(10deg) rotateY(0deg) scale(1.04);
+    opacity: 1;
+    filter: brightness(1.18) drop-shadow(0 0 36px rgba(247, 214, 138, 0.85));
+  }
+  100% {
+    transform: perspective(1400px) rotateX(58deg) scale(1.32);
+    opacity: 0;
+    filter: brightness(1.45) blur(6px);
+  }
+}
+
+.card-unfolding-out {
+  animation: cardAwakenUnfold 1.35s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  pointer-events: none;
+}
+
+@keyframes goldenSpineFlash {
+  0% {
+    opacity: 0;
+    transform: scaleY(0.2);
+  }
+  45% {
+    opacity: 0.95;
+    transform: scaleY(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleY(1.5);
+  }
+}
+
+.animate-spine-flash {
+  animation: goldenSpineFlash 1.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes hotspotPulse {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 0 rgba(246, 220, 155, 0.65);
+  }
+  50% {
+    transform: scale(1.12);
+    box-shadow: 0 0 0 10px rgba(246, 220, 155, 0);
+  }
+}
+
+.hotspot-pulse {
+  animation: hotspotPulse 2.6s ease-in-out infinite;
+}
+
+@keyframes bubbleEnter {
+  0% {
+    opacity: 0.78;
+    transform: translateY(6px) scale(0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-bubble-enter {
+  animation: bubbleEnter 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes scrollUnfurl {
+  0% {
+    opacity: 0.92;
+    transform: perspective(1200px) rotateX(10deg) scaleY(0.82) scaleX(0.96);
+  }
+  70% {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(-1deg) scaleY(1.015) scaleX(1);
+  }
+  100% {
+    opacity: 1;
+    transform: perspective(1200px) rotateX(0deg) scaleY(1) scaleX(1);
+  }
+}
+
+.animate-scroll-unfurl {
+  animation: scrollUnfurl 0.4s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes bannerFadeUp {
+  0% {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-banner-fade {
+  animation: bannerFadeUp 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes waxGlowPulse {
+  0%, 100% {
+    box-shadow: 0 0 18px rgba(246, 210, 128, 0.55), inset 0 2px 6px rgba(255, 225, 210, 0.45);
+  }
+  50% {
+    box-shadow: 0 0 34px rgba(255, 224, 148, 0.95), inset 0 2px 10px rgba(255, 240, 215, 0.7);
+  }
+}
+
+.wax-seal-glow {
+  animation: waxGlowPulse 2.2s ease-in-out infinite;
+}
+
+/* Royal frosted glass panel, dark enough to keep light text readable over the bright palace */
+.royal-glass {
+  background: linear-gradient(135deg, rgba(34, 18, 52, 0.94), rgba(58, 30, 70, 0.92));
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(235, 200, 134, 0.38);
+  box-shadow: 0 12px 34px rgba(10, 4, 22, 0.42), inset 0 1px 0 rgba(255, 245, 224, 0.16);
+}
+
+/* Birthday greeting above the palace. It scales with the window so it stays clear of the spire. */
+.palace-greeting h1 {
+  font-size: clamp(1.75rem, min(4.6vw, 5.4vh), 3.25rem);
+}
+
+.palace-greeting p {
+  font-size: clamp(1rem, min(2.3vh, 4.4vw), 1.35rem);
+}
+
+/* Princess chat bubbles: cut-paper card with a gold edge and a little tail pointing down at her */
+.chat-bubble {
+  padding: 0.9rem 1.15rem 0.8rem;
+  border-radius: 24px;
+  background: linear-gradient(165deg, rgba(255, 252, 247, 0.99) 0%, rgba(250, 234, 241, 0.99) 100%);
+  border: 2px solid #d5ab5c;
+  box-shadow:
+    0 16px 36px rgba(14, 5, 28, 0.5),
+    0 0 0 4px rgba(255, 248, 236, 0.35),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.chat-bubble-tail {
+  position: absolute;
+  left: 50%;
+  bottom: -9px;
+  width: 18px;
+  height: 18px;
+  margin-left: -9px;
+  transform: rotate(45deg);
+  background: rgba(250, 236, 242, 0.99);
+  border-right: 2px solid #d5ab5c;
+  border-bottom: 2px solid #d5ab5c;
+  border-radius: 0 0 4px 0;
+}
+
+/* Short, wide windows such as a phone held sideways: the greeting moves beside the palace */
+@media (max-height: 560px) and (min-aspect-ratio: 17/10) {
+  .palace-greeting {
+    top: 4.5rem;
+    justify-content: flex-start;
+    padding-left: 1.25rem;
+  }
+
+  .palace-greeting > div {
+    max-width: calc(50vw - 43vh - 1.75rem);
+    padding: 0;
+    text-align: left;
+    background: none !important;
+  }
+
+  .palace-greeting h1 {
+    font-size: min(1.75rem, 3.2vw);
+    white-space: normal;
+  }
+}
+
+/* Grand Finale cinematic layer */
+.cinematic-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: clamp(16px, 4.5vh, 46px);
+  background: #030207;
+  z-index: 10;
+}
+
+.cinematic-bar-top {
+  top: 0;
+}
+
+.cinematic-bar-bottom {
+  bottom: 0;
+}
+
+.cinematic-caption {
+  color: #fff6e6;
+  text-shadow: 0 2px 14px rgba(8, 3, 18, 0.95), 0 0 24px rgba(246, 214, 138, 0.3);
+  animation: cinematicCaptionIn 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cinematicCaptionIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.cinematic-control {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38px;
+  min-width: 38px;
+  padding: 0.5rem;
+  border-radius: 999px;
+  color: #fff3dc;
+  background: rgba(12, 7, 22, 0.66);
+  border: 1px solid rgba(239, 204, 133, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+  cursor: pointer;
+}
+
+.cinematic-control:hover {
+  background: rgba(30, 18, 46, 0.85);
+  border-color: rgba(246, 214, 138, 0.9);
+  transform: translateY(-1px);
+}
+
+.finale-flash {
+  background: radial-gradient(circle at 50% 42%, rgba(255, 255, 248, 0.98) 0%, rgba(255, 232, 180, 0.78) 32%, rgba(246, 190, 210, 0.28) 62%, transparent 100%);
+  animation: finaleFlash 1.6s ease-out forwards;
+}
+
+@keyframes finaleFlash {
+  0% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.finale-greeting-reveal {
+  padding: 1.4rem 2.6rem;
+  border-radius: 48% / 40%;
+  background: radial-gradient(ellipse at center, rgba(20, 8, 36, 0.58) 0%, rgba(20, 8, 36, 0.26) 52%, transparent 76%);
+  animation: finaleGreetingReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes finaleGreetingReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.78);
+    filter: blur(10px);
+  }
+  55% {
+    opacity: 1;
+    transform: scale(1.035);
+    filter: blur(0);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0);
+  }
+}
+
+.finale-name-glow {
+  filter: drop-shadow(0 4px 22px rgba(255, 222, 150, 0.55)) drop-shadow(0 6px 36px rgba(24, 8, 38, 0.95));
+}
